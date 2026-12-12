@@ -144,7 +144,6 @@ global.seringalRooms = {
 
 
 global.clima = "nublado";
-global.climaAmanha = "";
 global.previsaoCalculada = false;
 global.dicaClima = false;
 
@@ -158,3 +157,27 @@ drawVinheta = true
 freio = false
 
 global.fugaSala = 0
+
+// configuração
+qtd_gotas   = 220;
+vento       = -2;      // inclinação (negativo = vai pra esquerda)
+alpha_chuva = 0;       // fade de entrada/saída
+raios       = 0;       // brilho do relâmpago
+
+gw = display_get_gui_width();
+gh = display_get_gui_height();
+
+// cada gota é um struct
+gotas = array_create(qtd_gotas);
+for (var i = 0; i < qtd_gotas; i++) {
+    gotas[i] = {
+        x:   random(gw + 200),
+        y:   random(gh),
+        vel: random_range(14, 24),
+        tam: random_range(10, 22),
+        a:   random_range(0.25, 0.7)
+    };
+}
+
+// respingos no chão
+respingos = [];

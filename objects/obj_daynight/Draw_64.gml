@@ -20,7 +20,6 @@ if (global.pause == false) {
             1
         );
     }
-draw_text(683, 768-80, $"DEBUG: {global.hora}:{global.minuto} | Inicio: {global.horaInicial}");
     draw_healthbar(
         683-200, 768-30,
         683+200, 768-15,

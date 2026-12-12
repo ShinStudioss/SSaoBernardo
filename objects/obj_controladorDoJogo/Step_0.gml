@@ -49,3 +49,37 @@ if vinhetaVermelha > 0{
 	vinhetaVermelha -= 0.05;
 }
 
+var _chovendo = (variable_global_exists("clima") && global.clima == "chovendo");
+
+// fade suave ao começar/parar de chover
+alpha_chuva = lerp(alpha_chuva, _chovendo ? 1 : 0, 0.03);
+if (alpha_chuva < 0.01) exit;
+
+// move as gotas
+for (var i = 0; i < qtd_gotas; i++) {
+    var _g = gotas[i];
+    _g.y += _g.vel;
+    _g.x += vento * (_g.vel / 14);
+
+    if (_g.y > gh) {
+        // cria respingo perto do chão
+        if (random(1) < 0.3) {
+            array_push(respingos, { x: _g.x, y: gh - random(40), r: 1, a: 0.5 });
+        }
+        _g.y = random_range(-60, -10);
+        _g.x = random(gw + 200);
+    }
+    if (_g.x < -20) _g.x = gw + random(100);
+}
+
+// atualiza respingos
+for (var i = array_length(respingos) - 1; i >= 0; i--) {
+    var _r = respingos[i];
+    _r.r += 0.6;
+    _r.a -= 0.04;
+    if (_r.a <= 0) array_delete(respingos, i, 1);
+}
+
+// relâmpago ocasional
+if (random(1) < 0.0015) raios = 1;
+raios = max(0, raios - 0.04);

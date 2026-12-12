@@ -10,7 +10,7 @@ if (!instance_exists(obj_jogador)) exit
 // Interagir com o barco
 if (distance_to_object(obj_jogador) < distanciaInteracao
 and !instance_exists(obj_dialogBox)
-and keyboard_check_pressed(ord("E"))
+and keyboard_check_pressed(ord("E")) or (mouse_check_button(mb_left) and place_meeting(obj_cursor.x,obj_cursor.y,obj_barco))
 and global.pause == false){
 
 	global.pause = true

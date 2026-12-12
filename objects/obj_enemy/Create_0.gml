@@ -1,4 +1,4 @@
-vida = 3
+vida = 3 
 dano = 1
 
 // Velocidade do inimigo (o knockback usa esse mesmo valor)

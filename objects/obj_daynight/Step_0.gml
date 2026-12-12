@@ -10,7 +10,7 @@ if global.pause == false{
 		}
 	}
 }
-
+global.clime = "chuva"
 
 // Desligar poronga 
 

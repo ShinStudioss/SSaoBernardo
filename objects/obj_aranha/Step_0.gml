@@ -19,7 +19,6 @@ if (_atordoada){
 if (_noChao){
 	// ---- No chão: espera e salta em direção ao jogador ----
 	hSpeedPulo = 0
-	sprite_index = spr_aranhaParada
 
 	if (_distancia <= alcanceVisao and abs(obj_jogador.x - x) > 4){
 		dir = sign(obj_jogador.x - x)

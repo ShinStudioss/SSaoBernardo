@@ -6,9 +6,6 @@ else{
 	obj_jogador.y = 416
 }
 
-
+global.hora = 18
 global.horaInicial = 14
 global.horaAlvo = 19
-
-global.hora = 18
-global.minuto = 58
