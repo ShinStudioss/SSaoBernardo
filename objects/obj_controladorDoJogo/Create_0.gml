@@ -59,7 +59,7 @@ global.hora = 4
 global.minuto = 0
 
 global.dinheiro = 0
-global.inventario = [[1,3],[3,1],[7,6],[0,0]]
+global.inventario = [[6,2],[4,1],[7,6],[0,0]]
 global.Caixainventario = [[],[]]
 // ID dos itens do jogo
 // 1 - Balde
