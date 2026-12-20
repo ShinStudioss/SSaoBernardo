@@ -20,7 +20,7 @@ if mouse_check_button(mb_right){
 #region Uso dos itens
 var _item = scr_getItem(global.inventario[global.itemSelecionado][0])
 
-if !instance_exists(obj_jogador) exit
+if !instance_exists(obj_jogador) or global.pause = true exit
 
 if obj_jogador.pulando == false{
 	ataque_ar = true

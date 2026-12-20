@@ -41,7 +41,7 @@ display_reset(0, true);
 filtro_cor_set(c_white, 0);
 
 global.transitionX = 672
-global.combustivelPoronga = 0
+global.combustivelPoronga = 300
 global.itemSelecionado = 0
 global.transitionY = 512
 global.pause = false
@@ -58,9 +58,11 @@ global.municaoCar = 8
 global.hora = 4
 global.minuto = 0
 
+global.itemSorteio = {};
+global.itemColetado = {};
 global.dinheiro = 0
-global.inventario = [[6,2],[4,1],[7,6],[0,0]]
-global.Caixainventario = [[],[]]
+global.inventario = [[1,3],[3,1],[7,5],[0,0]]
+global.Caixainventario = [[12,1],[]]
 // ID dos itens do jogo
 // 1 - Balde
 // 2 - Látex

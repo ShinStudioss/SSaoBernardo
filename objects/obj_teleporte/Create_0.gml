@@ -15,3 +15,4 @@ if (destino != noone){
         yy -= _passo
 	}
 }
+

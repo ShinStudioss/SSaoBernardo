@@ -57,7 +57,7 @@ conteudo_sobre = [
 
     { tipo: "sub", txt: "Créditos" },
     { tipo: "p", txt: "Desenvolvimento: Douglas Emanuel da Silva e Caio Enzo Bessa de Oliveira." },
-    { tipo: "p", txt: "Orientação: Prof. Eliaquim Timóteo da Cunha. Coorientação: Prof. Ciro Daniel Gurgel de Moura." },
+    { tipo: "p", txt: "Coorientação: Prof. Eliaquim Timóteo da Cunha. Oorientação: Prof. Ciro Daniel Gurgel de Moura." },
     { tipo: "p", txt: "Trilha sonora: K4uKari." },
     { tipo: "p", txt: "Ferramentas: GameMaker, Crystal Light Engine (iluminação), IbisPaint (arte e animações) e Pixabay (efeitos sonoros)." },
     { tipo: "p", txt: "Desenvolvido como Trabalho de Conclusão de Curso, Pau dos Ferros - RN, 2026." }

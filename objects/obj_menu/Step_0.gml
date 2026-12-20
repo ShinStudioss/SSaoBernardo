@@ -47,7 +47,7 @@ if (estado == "menu" && alpha_menu > 0.8) {
     if (mouse_wheel_down()) _mudou += 1;
     if (mouse_wheel_up())   _mudou -= 1;
 
-    if (_mudou != 0) sel = (sel + sign(_mudou) + _n) mod _n;
+    if (_mudou != 0) audio_play_sound(snd_menuHover,7,0) sel = (sel + sign(_mudou) + _n) mod _n;
 
     // mouse
     for (var i = 0; i < _n; i++) {
@@ -60,6 +60,7 @@ if (estado == "menu" && alpha_menu > 0.8) {
     if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space)) _confirmar = true;
 
     if (_confirmar) {
+		audio_play_sound(snd_menuConfirm,8,0)
         switch (sel) {
             case 0: acao = 0; break;          // começar
             case 1:                           // sobre

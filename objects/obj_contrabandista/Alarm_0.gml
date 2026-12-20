@@ -13,4 +13,5 @@ for (var i = 0; i < 6; i++)
 }
 
 descricao = criar_dialogo([string(descricaoTexto)],0,[])
+descricao.skippable = false
 lojaEstado = 2

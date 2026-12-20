@@ -6,12 +6,12 @@ shake = 0
 descricao = 0
 descricaoTexto = "Passe o cursor pelos itens para mais informações."
 itemPool = [
-	1, // Balde
-	3, // Faca de sangria
+	6, // Balde
+	16, // Faca de sangria
 	choose(13,14,15), // Comida
 	choose(8,9,10), // Arma branca
 	4, // Poronga
-	6, // Querosene
+	1, // Querosene
 ]
 
 // ID dos itens do jogo

@@ -12,3 +12,6 @@ else{
 }
 
 image_blend = make_color_rgb(30,30,30)
+
+dano = 1
+freeze_tempo = 1; // 12 projéteis por tiro: evita congelar várias vezes no mesmo frame

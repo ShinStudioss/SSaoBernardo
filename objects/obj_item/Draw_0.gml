@@ -38,4 +38,4 @@ if (id == _item_mais_proximo) {
     }
 }
 
-draw_sprite(spr_item,item.frame,x,y)
+draw_sprite_ext(spr_item,item.frame,x,y,0.5,0.5,0,c_white,0.8)

@@ -1,3 +1,5 @@
+if instance_exists(obj_enemy) exit
+
 event_inherited() // atualiza keybinds, distancia e cima (obj_interagivel)
 
 switch (caixaEstado){
@@ -28,11 +30,15 @@ switch (caixaEstado){
 		}
 
 		// ---------------------------------------------
-		// FECHAR: tecla de interação (E) ou botão "X"
+		// FECHAR: Esc, tecla de interação (E) ou botão "X" (área clicável ampliada)
 		// ---------------------------------------------
-		var _bf = scr_caixaRetanguloFechar()
-		var _sobFechar = point_in_rectangle(_mx, _my, _bf.x1, _bf.y1, _bf.x2, _bf.y2)
-		if (keyboard_check_pressed(scr_caixaTecla(keybinds.interact)) or (mouse_check_button_pressed(mb_left) and _sobFechar)){
+		var _esc = keyboard_check_pressed(vk_escape)
+		var _clicouFechar = mouse_check_button_pressed(mb_left) and scr_caixaSobFechar(_mx, _my)
+		if (_esc or keyboard_check_pressed(scr_caixaTecla(keybinds.interact)) or _clicouFechar){
+			if (_esc){
+				keyboard_clear(vk_escape) // evita que outro objeto reaja ao mesmo Esc neste frame
+			}
+			global.pause = false
 			scr_caixaFechar()
 			break
 		}
@@ -52,21 +58,15 @@ switch (caixaEstado){
 			if (mouse_check_button_pressed(mb_left) and _sob != undefined){
 				foco = _sob
 
-				if (_sob.caixa and _sob.i >= array_length(global.Caixainventario)){
-					// Clicou no "+": expandir a caixa
-					scr_caixaExpandir()
-				}
-				else{
+				if (!scr_caixaVazio(_sob.caixa, _sob.i)){
 					var _slot = scr_caixaGetSlot(_sob.caixa, _sob.i)
-					if (!scr_caixaVazio(_sob.caixa, _sob.i)){
-						if (keyboard_check(vk_shift)){
-							// Shift + clique: move na hora para o primeiro espaço possível
-							scr_caixaTransferir(_sob.caixa, _sob.i)
-						}
-						else{
-							// Começa a arrastar
-							arrastando = {deCaixa: _sob.caixa, i: _sob.i, id: _slot[0], qtd: _slot[1]}
-						}
+					if (keyboard_check(vk_shift)){
+						// Shift + clique: move na hora para o primeiro espaço possível
+						scr_caixaTransferir(_sob.caixa, _sob.i)
+					}
+					else{
+						// Começa a arrastar
+						arrastando = {deCaixa: _sob.caixa, i: _sob.i, id: _slot[0], qtd: _slot[1]}
 					}
 				}
 			}
@@ -77,7 +77,7 @@ switch (caixaEstado){
 				var _destCaixa = !arrastando.deCaixa
 				if (scr_caixaDentroZona(_destCaixa, _mx, _my)){
 					var _pref = -1
-					if (_sob != undefined and _sob.caixa == _destCaixa and _sob.i < scr_caixaTamanho(_destCaixa)){
+					if (_sob != undefined and _sob.caixa == _destCaixa){
 						_pref = _sob.i
 					}
 					scr_caixaTransferir(arrastando.deCaixa, arrastando.i, _pref)
@@ -96,19 +96,14 @@ switch (caixaEstado){
 
 		if (_dy != 0){
 			foco.caixa = (_dy < 0) // cima = caixa, baixo = jogador
-			foco.i = min(foco.i, scr_caixaNumNavegaveis(foco.caixa) - 1)
+			foco.i = min(foco.i, scr_caixaTamanho(foco.caixa) - 1)
 		}
 		if (_dx != 0){
-			foco.i = clamp(foco.i + _dx, 0, scr_caixaNumNavegaveis(foco.caixa) - 1)
+			foco.i = clamp(foco.i + _dx, 0, scr_caixaTamanho(foco.caixa) - 1)
 		}
 
 		if (keyboard_check_pressed(vk_space) and arrastando == undefined){
-			if (foco.caixa and foco.i >= array_length(global.Caixainventario)){
-				scr_caixaExpandir()
-			}
-			else{
-				scr_caixaTransferir(foco.caixa, foco.i)
-			}
+			scr_caixaTransferir(foco.caixa, foco.i)
 		}
 	break
 }

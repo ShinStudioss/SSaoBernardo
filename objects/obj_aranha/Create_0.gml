@@ -2,7 +2,7 @@ event_inherited()
 
 // Atributos
 vida = 3
-dano = 1
+dano = 3
 velocidade = 2            // velocidade horizontal do salto (também define o knockback)
 alcanceVisao = 250
 

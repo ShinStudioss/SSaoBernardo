@@ -1,5 +1,5 @@
-if global.pause == false{
-	if !string_starts_with(room_get_name(room),"rm_estradaP1"){
+if global.pause == false or room = rm_barracao{
+	if !string_starts_with(room_get_name(room),"rm_estradaP"){
 		global.minuto += 0.06
 	}else{
 		if global.hora = global.horaAlvo{
@@ -199,6 +199,7 @@ if global.hora = 14 and global.minuto = 0{
 	global.pause = true
 	obj_jogador.speed = 0
 	obj_jogador.inputX = 0
+	audio_stop_sound(snd_soundtrack1)
 	obj_jogador.sprite_index = spr_jogadorParado
 	if !audio_is_playing(snd_sino) and global.minuto = 0{
 		audio_play_sound(snd_sino,8,0)

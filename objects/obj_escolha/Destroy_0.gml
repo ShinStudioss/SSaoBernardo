@@ -45,23 +45,47 @@ switch selectedOption.action{
 	break;
 	
 	case "pegar_item":
-		
-		scr_addItem(caller.item_id,caller.quantidade)
-		with caller{
-			for (var i = 0; i < array_length(global.itens_mundo); i++)
-			{
-			    if (global.itens_mundo[i]._id == item
-			    && global.itens_mundo[i]._x == x
-			    && global.itens_mundo[i]._y == y
-			    && global.itens_mundo[i]._room == room)
-			    {
-			        array_delete(global.itens_mundo, i, 1);
-			        break;
-			    }
-			}
+	    var _id = caller.item_id;
+	    var _qtd = caller.quantidade;
+	    var _slot = -1;
 
-			instance_destroy();
-		}
+	    // 1) Procura um slot que já tenha esse item para empilhar
+	    for (var i = 0; i < array_length(global.inventario); i++) {
+	        if (global.inventario[i][0] == _id && global.inventario[i][1] > 0) {
+	            _slot = i;
+	            break;
+	        }
+	    }
+
+	    // 2) Se não achou, usa o primeiro slot vazio
+	    if (_slot == -1) {
+	        for (var i = 0; i < array_length(global.inventario); i++) {
+	            if (global.inventario[i][0] == 0 && global.inventario[i][1] == 0) {
+	                _slot = i;
+	                break;
+	            }
+	        }
+	    }
+
+	    // 3) Só remove do chão se conseguiu colocar no inventário
+	    if (_slot != -1) {
+	        global.inventario[_slot][0] = _id;
+	        global.inventario[_slot][1] += _qtd;
+
+	        with caller {
+	            for (var i = 0; i < array_length(global.itens_mundo); i++) {
+	                if (global.itens_mundo[i]._id == item
+	                && global.itens_mundo[i]._x == x
+	                && global.itens_mundo[i]._y == y
+	                && global.itens_mundo[i]._room == room) {
+	                    array_delete(global.itens_mundo, i, 1);
+	                    break;
+	                }
+	            }
+
+	            instance_destroy();
+	        }
+	    }
 	break;
         
     case "cancel":

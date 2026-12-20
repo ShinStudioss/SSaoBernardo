@@ -1,6 +1,6 @@
 // Variáveis recebidas na criação: dono, alvoX, alvoY, velH
 gravidade = 0.2
-dano = 1
+dano = 4
 rebatida = false
 velRebatida = 12
 

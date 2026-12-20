@@ -10,3 +10,9 @@ speed = 20;
 image_angle = direction
 alarm[0] = 180
 alarm[1] = 3
+
+event_inherited();
+
+velocidade = 30;
+freeze_tempo = 30;
+dano = 6

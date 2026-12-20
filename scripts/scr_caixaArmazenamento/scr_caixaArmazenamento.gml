@@ -1,7 +1,7 @@
 // scr_caixaArmazem
 // Funções da caixa de armazenamento (obj_caixaArmazem).
 // Chame sempre de dentro de um evento do obj_caixaArmazem: as funções usam as
-// variáveis da própria caixa (foco, arrastando, tamSlot, caixaMax, painelX...),
+// variáveis da própria caixa (foco, arrastando, tamSlot, caixaEspacos, painelX...),
 // que são criadas no Create do objeto.
 
 // =====================================================
@@ -11,13 +11,13 @@
 // =====================================================
 
 // Garante que global.Caixainventario existe e está no formato certo:
-// no mínimo 2 espaços, cada um como [id, quantidade] ([0,0] = vazio).
-// Corrige listas criadas como [[],[]] ou [[0],[0]], que davam erro de índice.
+// pelo menos caixaEspacos espaços, cada um como [id, quantidade] ([0,0] = vazio).
+// Corrige listas criadas como [[],[]] ou [[0],[0]] e completa listas menores.
 function scr_caixaNormalizar(){
 	if (!variable_global_exists("Caixainventario") or !is_array(global.Caixainventario)){
-		global.Caixainventario = [[0,0],[0,0]]
+		global.Caixainventario = []
 	}
-	while (array_length(global.Caixainventario) < 2){
+	while (array_length(global.Caixainventario) < caixaEspacos){
 		array_push(global.Caixainventario, [0,0])
 	}
 	for (var i = 0; i < array_length(global.Caixainventario); i++){
@@ -41,8 +41,9 @@ function scr_caixaTecla(_bind){
 	return is_string(_bind) ? ord(_bind) : _bind
 }
 
+// Quantidade de espaços da linha (a da caixa é fixa em caixaEspacos)
 function scr_caixaTamanho(_caixa){
-	return _caixa ? array_length(global.Caixainventario) : array_length(global.inventario)
+	return _caixa ? caixaEspacos : array_length(global.inventario)
 }
 
 function scr_caixaGetSlot(_caixa, _i){
@@ -55,37 +56,6 @@ function scr_caixaSetSlot(_caixa, _i, _id, _qtd){
 	}
 	else{
 		global.inventario[_i] = [_id, _qtd]
-	}
-}
-
-// Quantos itens _id o jogador tem no inventário
-function scr_caixaContarItem(_id){
-	var _total = 0
-	for (var i = 0; i < array_length(global.inventario); i++){
-		if (global.inventario[i][0] == _id){
-			_total += global.inventario[i][1]
-		}
-	}
-	return _total
-}
-
-// Tira _qtd unidades de _id do inventário do jogador
-function scr_caixaRemoverItem(_id, _qtd){
-	for (var i = 0; i < array_length(global.inventario); i++){
-		if (global.inventario[i][0] == _id){
-			var _tira = min(_qtd, global.inventario[i][1])
-			var _resta = global.inventario[i][1] - _tira
-			if (_resta <= 0){
-				global.inventario[i] = [0, 0]
-			}
-			else{
-				global.inventario[i] = [_id, _resta]
-			}
-			_qtd -= _tira
-			if (_qtd <= 0){
-				break
-			}
-		}
 	}
 }
 
@@ -155,76 +125,51 @@ function scr_caixaTransferir(_deCaixa, _slotOrigem, _slotDestino = -1){
 }
 
 // =====================================================
-// EXPANSÃO DA CAIXA
-// =====================================================
-
-// Lenhas que o próximo espaço custa (3º espaço = custoExpansao[0], 4º = [1]...)
-function scr_caixaCustoProximo(){
-	var _n = array_length(global.Caixainventario)
-	return custoExpansao[clamp(_n - 2, 0, array_length(custoExpansao) - 1)]
-}
-
-function scr_caixaExpandir(){
-	if (array_length(global.Caixainventario) >= caixaMax){
-		return false
-	}
-	var _custo = scr_caixaCustoProximo()
-	if (scr_caixaContarItem(idLenha) < _custo){
-		return false
-	}
-	scr_caixaRemoverItem(idLenha, _custo)
-	array_push(global.Caixainventario, [0, 0])
-	audio_play_sound(snd_chaChing,8,0)
-	return true
-}
-
-// =====================================================
 // LAYOUT E POSIÇÕES (GUI)
 // =====================================================
 
 function scr_caixaCalcularLayout(){
 	var _gw = display_get_gui_width()
 	var _gh = display_get_gui_height()
-	painelW = caixaMax * tamSlot + (caixaMax - 1) * espSlot + 96
-	painelH = 600
+	var _colunas = max(caixaEspacos, array_length(global.inventario))
+	painelW = _colunas * tamSlot + (_colunas - 1) * espSlot + 128
+	painelH = 624
 	painelX = (_gw - painelW) / 2
 	painelY = (_gh - painelH) / 2
-	caixaY = painelY + 64
+	caixaY = painelY + 96
 	textoY = caixaY + tamSlot + 16
-	jogadorY = painelY + 394
+	jogadorY = painelY + 420
 }
 
-// Retângulo de um espaço. A linha da caixa sempre tem caixaMax posições visuais.
+// Retângulo de um espaço (cada linha fica centralizada no painel)
 function scr_caixaRetanguloSlot(_caixa, _i){
-	var _n = _caixa ? caixaMax : array_length(global.inventario)
+	var _n = scr_caixaTamanho(_caixa)
 	var _larg = _n * tamSlot + (_n - 1) * espSlot
 	var _x1 = painelX + (painelW - _larg) / 2 + _i * (tamSlot + espSlot)
 	var _y1 = _caixa ? caixaY : jogadorY
 	return {x1: _x1, y1: _y1, x2: _x1 + tamSlot, y2: _y1 + tamSlot}
 }
 
+// Botão de fechar, como é desenhado (64x64, canto superior direito do painel)
 function scr_caixaRetanguloFechar(){
-	return {x1: painelX + painelW - 56, y1: painelY + 12, x2: painelX + painelW - 16, y2: painelY + 52}
+	return {x1: painelX + painelW - 16 - 64, y1: painelY + 16, x2: painelX + painelW - 16, y2: painelY + 16 + 64}
 }
 
-// Quantos espaços podem ser selecionados na linha (a da caixa inclui o "+")
-function scr_caixaNumNavegaveis(_caixa){
-	var _n = scr_caixaTamanho(_caixa)
-	if (_caixa and _n < caixaMax){
-		_n += 1
-	}
-	return _n
+// Área clicável do botão de fechar: maior que o botão desenhado (folgaFechar em cada lado)
+function scr_caixaSobFechar(_mx, _my){
+	var _r = scr_caixaRetanguloFechar()
+	return point_in_rectangle(_mx, _my, _r.x1 - folgaFechar, _r.y1 - folgaFechar, _r.x2 + folgaFechar, _r.y2 + folgaFechar)
 }
 
 // Espaço sob o mouse: {caixa, i} ou undefined
 function scr_caixaAcharSlot(_mx, _my){
-	for (var i = 0; i < scr_caixaNumNavegaveis(true); i++){
+	for (var i = 0; i < scr_caixaTamanho(true); i++){
 		var _r = scr_caixaRetanguloSlot(true, i)
 		if (point_in_rectangle(_mx, _my, _r.x1, _r.y1, _r.x2, _r.y2)){
 			return {caixa: true, i: i}
 		}
 	}
-	for (var i = 0; i < scr_caixaNumNavegaveis(false); i++){
+	for (var i = 0; i < scr_caixaTamanho(false); i++){
 		var _r = scr_caixaRetanguloSlot(false, i)
 		if (point_in_rectangle(_mx, _my, _r.x1, _r.y1, _r.x2, _r.y2)){
 			return {caixa: false, i: i}
@@ -235,7 +180,7 @@ function scr_caixaAcharSlot(_mx, _my){
 
 // Mouse dentro da linha inteira (com uma folga): onde soltar um item arrastado
 function scr_caixaDentroZona(_caixa, _mx, _my){
-	var _n = _caixa ? caixaMax : array_length(global.inventario)
+	var _n = scr_caixaTamanho(_caixa)
 	var _a = scr_caixaRetanguloSlot(_caixa, 0)
 	var _b = scr_caixaRetanguloSlot(_caixa, _n - 1)
 	return point_in_rectangle(_mx, _my, _a.x1 - 16, _a.y1 - 16, _b.x2 + 16, _b.y2 + 16)
@@ -286,22 +231,15 @@ function scr_caixaDesenharItem(_id, _qtd, _cx, _cy, _alpha){
 	}
 }
 
-// _tipo: 0 = espaço liberado | 1 = "+" (próximo a liberar) | 2 = bloqueado
-function scr_caixaDesenharSlot(_caixa, _i, _tipo){
+function scr_caixaDesenharSlot(_caixa, _i){
 	var _r = scr_caixaRetanguloSlot(_caixa, _i)
 	var _cx = (_r.x1 + _r.x2) / 2
 	var _cy = (_r.y1 + _r.y2) / 2
-	var _comFoco = (foco.caixa == _caixa and foco.i == _i and _tipo != 2)
+	var _comFoco = (foco.caixa == _caixa and foco.i == _i)
 
 	// Fundo
-	if (_tipo == 0){
-		draw_set_color(make_colour_rgb(190, 190, 190))
-		draw_set_alpha(0.45)
-	}
-	else{
-		draw_set_color(make_colour_rgb(60, 60, 60))
-		draw_set_alpha(0.7)
-	}
+	draw_set_color(make_colour_rgb(190, 190, 190))
+	draw_set_alpha(0.45)
 	draw_rectangle(_r.x1, _r.y1, _r.x2, _r.y2, false)
 
 	// Borda
@@ -314,16 +252,9 @@ function scr_caixaDesenharSlot(_caixa, _i, _tipo){
 	}
 
 	// Conteúdo
-	if (_tipo == 0){
+	if (!scr_caixaVazio(_caixa, _i)){
 		var _slot = scr_caixaGetSlot(_caixa, _i)
-		if (!scr_caixaVazio(_caixa, _i)){
-			var _sendoArrastado = (arrastando != undefined and arrastando.deCaixa == _caixa and arrastando.i == _i)
-			scr_caixaDesenharItem(_slot[0], _slot[1], _cx, _cy, _sendoArrastado ? 0.3 : 1)
-		}
-	}
-	else if (_tipo == 1){
-		draw_set_color(c_white)
-		draw_line_width(_cx - 24, _cy, _cx + 24, _cy, 4)
-		draw_line_width(_cx, _cy - 24, _cx, _cy + 24, 4)
+		var _sendoArrastado = (arrastando != undefined and arrastando.deCaixa == _caixa and arrastando.i == _i)
+		scr_caixaDesenharItem(_slot[0], _slot[1], _cx, _cy, _sendoArrastado ? 0.3 : 1)
 	}
 }

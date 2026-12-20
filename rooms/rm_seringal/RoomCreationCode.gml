@@ -17,5 +17,14 @@ audio_sound_gain(snd_ambiente,global.sfxVolume,3000)
 global.horaInicial = 4
 global.horaAlvo = 14
 
+if obj_tutorial.tutorial[0] = 0{
+	tutorialTab("Movimento\nUtilize A e D para se mover, Barra de Espaço para pular e o Mouse para interagir com o mundo.")
+}
+obj_tutorial.tutorial[0] = 1
+
+if !audio_is_playing(snd_soundtrack1){
+	audio_play_sound(snd_soundtrack1,6,1)
+}
+
 global.hora = 13
 global.minuto = 58

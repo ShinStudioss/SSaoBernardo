@@ -2,7 +2,7 @@ event_inherited()
 
 // Atributos
 vida = 2
-dano = 1
+dano = 2
 
 // Besouro (essa velocidade também é a do knockback)
 velocidade = 1.5
