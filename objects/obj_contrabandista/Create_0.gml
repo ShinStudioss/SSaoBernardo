@@ -67,7 +67,7 @@ desenharDinheiro = function(){
 	var _x = is_undefined(dinheiroX) ? display_get_gui_width() / 2 : dinheiroX
 	draw_set_valign(fa_center)
 	draw_set_halign(fa_middle)
-	draw_text_transformed_colour(_x,dinheiroY-shake,"R$" + string(global.dinheiro),escala,escala,rotacao,cor,cor,cor,cor,1)
+	draw_text_transformed_colour(_x,dinheiroY-shake,string(global.dinheiro) + "$000",escala,escala,rotacao,cor,cor,cor,cor,1)
 	draw_set_halign(fa_left)
 	draw_set_valign(fa_top)
 }

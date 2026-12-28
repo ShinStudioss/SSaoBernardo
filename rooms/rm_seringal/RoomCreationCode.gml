@@ -25,6 +25,3 @@ obj_tutorial.tutorial[0] = 1
 if !audio_is_playing(snd_soundtrack1){
 	audio_play_sound(snd_soundtrack1,6,1)
 }
-
-global.hora = 13
-global.minuto = 58

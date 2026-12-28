@@ -1,5 +1,5 @@
 {
-  "$GMNotes":"v1",
+  "$GMNotes":"v2",
   "%Name":"Crystal_License",
   "name":"Crystal_License",
   "parent":{

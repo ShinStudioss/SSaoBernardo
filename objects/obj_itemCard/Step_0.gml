@@ -159,7 +159,7 @@ if estadoLoja() == 2{
 	            //
 	            // Preço: R$15,00
 
-	            var textoItem = $"{item.nome} - R$ {preco}\n{item.descricao}"
+	            var textoItem = $"{item.nome} - {preco}$000\n{item.descricao}"
 
 				var _dialogo = criar_dialogo(
 	                [textoItem],

@@ -61,7 +61,7 @@ global.minuto = 0
 global.itemSorteio = {};
 global.itemColetado = {};
 global.dinheiro = 0
-global.inventario = [[1,3],[3,1],[7,5],[0,0]]
+global.inventario = [[1,3],[3,1],[0,0],[0,0]]
 global.Caixainventario = [[12,1],[]]
 // ID dos itens do jogo
 // 1 - Balde

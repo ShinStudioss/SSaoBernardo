@@ -390,7 +390,7 @@ inputX != 0 or
 jumpSpeed < alturaMaxPulo/2 or
 sprite_index = spr_jogadorAtacando
 {
-	global.tickFome -= 2
+	global.tickFome -= 1
 }
 
 if global.tickFome <= 0{

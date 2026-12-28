@@ -11,5 +11,5 @@ if dinheiroEfeitos = true{
 if instance_exists(obj_dialogBox){
 	draw_set_valign(fa_center)
 	draw_set_halign(fa_middle)
-	draw_text_transformed_colour(x,y-shake,"R$" + string(global.dinheiro),escala,escala,rotacao,cor,cor,cor,cor,1)
+	draw_text_transformed_colour(x,y-shake,string(global.dinheiro) + "$000",escala,escala,rotacao,cor,cor,cor,cor,1)
 }

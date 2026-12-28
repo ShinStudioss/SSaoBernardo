@@ -7,6 +7,8 @@ else{
 }
 
 
+global.hora = 14
+global.minuto = 10
 global.horaInicial = 14
 global.horaAlvo = 19
 
@@ -16,3 +18,4 @@ if obj_tutorial.tutorial[2] = 0{
 obj_tutorial.tutorial[3] = 1
 
 audio_play_sound(snd_soundtrack2,6,1)
+
